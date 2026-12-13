@@ -14,16 +14,38 @@ export function renderAbout() {
             
             <h3>Who am I?</h3>
             <br>
-            <p>Hello, my name is José Matheus, I am a developer passionate about <i>retro aesthetics</i> and nostalgic interfaces.</p>
+            <p>Hello, my name is José Matheus, a Computer Science student at Universidade Tiradentes (UNIT) in Aracaju, Brazil, and a developer passionate about <i>retro aesthetics</i> and nostalgic interfaces.</p>
+
+            <hr>
+
+            <h3>Where I've been</h3>
+            <br>
+            <ul>
+                <li><b>Game Developer:</b> Building games and interactive content in Unity.</li>
+                <li><b>Software Residency II (UNIT):</b> Back-end developer on <b>Squad 6</b>, the champion team. Built DeneasyBot, a WhatsApp financial assistant, with Java and Spring Boot.</li>
+                <li><b>Takeoff Residency (Porto Digital + UNIT):</b> Back-end developer on <b>Squad 19</b>. Built the vehicle, scheduling and SVO APIs for ROTA with TypeScript and Prisma.</li>
+            </ul>
 
             <hr>
 
             <h3>What are my skills?</h3>
             <br>
             <ul>
-                <li><b>Frontend:</b> HTML5, CSS3, JavaScript (ES6+)</li>
-                <li><b>Backend:</b> Java, Python</li>
+                <li><b>Frontend:</b> HTML5, CSS3, JavaScript (ES6+), Canvas API</li>
+                <li><b>Backend:</b> Java (Spring Boot), TypeScript (Node.js, Express), Python (Flask)</li>
+                <li><b>Databases:</b> PostgreSQL, Prisma</li>
+                <li><b>Desktop:</b> Java Swing, Python Tkinter</li>
+                <li><b>Game Dev:</b> Unity (C#), C++, Lua</li>
+                <li><b>Testing:</b> Vitest, end-to-end scripts</li>
                 <li><b>Design:</b> Photoshop</li>
+            </ul>
+
+            <hr>
+
+            <h3>Currently</h3>
+            <br>
+            <ul>
+                <li><b>Rebecca SkyLab:</b> My semi-open research lab on flying objects (identified or not). Study notes and small research projects, supervised by Rebecca.</li>
             </ul>
 
             <hr>
