@@ -1,3 +1,17 @@
+const RESTART_FLAG = 'zezinos-restart';
+
+export function restartSystem() {
+    try {
+        sessionStorage.setItem(RESTART_FLAG, '1');
+    } catch { }
+
+    const overlay = document.createElement('div');
+    overlay.className = 'crt-signal-loss';
+    document.body.appendChild(overlay);
+
+    setTimeout(() => location.reload(), 500);
+}
+
 export function runBootSequence() {
     return new Promise((resolve) => {
         const screen = document.getElementById('boot-screen');
@@ -12,6 +26,12 @@ export function runBootSequence() {
         const totalMem = 16384;
         let currentMem = 0;
         const warmUpTime = 1000;
+
+        let isRestart = false;
+        try {
+            isRestart = sessionStorage.getItem(RESTART_FLAG) === '1';
+            sessionStorage.removeItem(RESTART_FLAG);
+        } catch { }
 
         const audio = new Audio('src/assets/sounds/boot.mp3');
         audio.volume = 0.5;
@@ -30,6 +50,8 @@ export function runBootSequence() {
         }
 
         function startWarmUpSequence() {
+            if (!isRestart) screen.classList.add('crt-power-on');
+
             setTimeout(() => {
                 header.style.visibility = 'visible';
 

@@ -1,30 +1,3 @@
-@keyframes flicker {
-    0% {
-        filter: brightness(0.97);
-        opacity: 0.95;
-    }
-
-    50% {
-        filter: brightness(0.94);
-        opacity: 0.92;
-    }
-
-    100% {
-        filter: brightness(0.97);
-        opacity: 0.95;
-    }
-}
-
-@keyframes scanline-scroll {
-    0% {
-        background-position: 0 0;
-    }
-
-    100% {
-        background-position: 0 100%;
-    }
-}
-
 .crt-overlay {
     display: none;
     position: fixed;
@@ -62,7 +35,7 @@
             rgba(0, 0, 0, 0.12) calc(66%),
             rgba(0, 0, 0, 0.12) calc(66% + 0.5px),
             transparent calc(66% + 1px)),
-        radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.45) 100%);
+        radial-gradient(ellipse at center, transparent 60%, rgba(0, 0, 0, 0.25) 100%);
 
     background-size: 3px 100%, 100% 100%, 100% 100%;
     backdrop-filter: contrast(1.1) saturate(1.15) brightness(1.02);
@@ -78,33 +51,29 @@
     background-size: 100% 3px, 100% 100%;
     backdrop-filter: sepia(100%) hue-rotate(90deg) saturate(350%) contrast(1.2);
     opacity: 1;
-    animation: flicker 0.1s infinite;
     pointer-events: none;
 }
 
 .crt-overlay.effect-amber {
     background:
         repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(80, 50, 0, 0.4) 2px, rgba(80, 50, 0, 0.4) 3px),
-        radial-gradient(circle at center, rgba(255, 165, 0, 0.03) 0%, transparent 40%, rgba(60, 25, 0, 0.8) 100%);
+        radial-gradient(circle at center, rgba(255, 176, 0, 0.03) 0%, transparent 40%, rgba(60, 35, 0, 0.8) 100%);
 
     background-size: 100% 3px, 100% 100%;
-    backdrop-filter: sepia(100%) hue-rotate(-40deg) saturate(350%) contrast(1.2);
+    backdrop-filter: sepia(100%) hue-rotate(-12deg) saturate(350%) contrast(1.2);
     opacity: 1;
-    animation: flicker 0.1s infinite;
     pointer-events: none;
 }
 
 .crt-overlay.effect-tv {
     background:
         linear-gradient(rgba(0, 0, 0, 0) 50%,
-            rgba(0, 0, 0, 0.18) 50%),
+            rgba(0, 0, 0, 0.15) 50%),
         radial-gradient(ellipse at center,
-            transparent 30%,
-            rgba(0, 0, 0, 0.7) 80%,
-            rgba(0, 0, 0, 0.9) 100%);
+            transparent 40%,
+            rgba(0, 0, 0, 0.45) 80%,
+            rgba(0, 0, 0, 0.65) 100%);
     background-size: 100% 3px, 100% 100%;
-    opacity: 0.82;
-    animation: scanline-scroll 20s linear infinite;
     pointer-events: none;
 }
 
@@ -161,8 +130,8 @@
 #wallpaper-preview-screen.effect-amber::after {
     background:
         repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(80, 50, 0, 0.4) 2px, rgba(80, 50, 0, 0.4) 3px),
-        radial-gradient(circle at center, rgba(255, 165, 0, 0.03) 0%, transparent 40%, rgba(60, 25, 0, 0.8) 100%),
-        rgba(255, 165, 0, 0.15);
+        radial-gradient(circle at center, rgba(255, 176, 0, 0.03) 0%, transparent 40%, rgba(60, 35, 0, 0.8) 100%),
+        rgba(255, 176, 0, 0.15);
     background-size: 100% 3px, 100% 100%, 100% 100%;
     mix-blend-mode: hard-light;
     pointer-events: none;
@@ -175,4 +144,153 @@
     background-size: 100% 3px, 100% 100%;
     opacity: 0.7;
     pointer-events: none;
+}
+
+.crt-overlay.active::before,
+.crt-overlay.active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.crt-overlay.active::before {
+    border-radius: 40px / 30px;
+    box-shadow:
+        0 0 0 60px #000,
+        inset 0 0 140px 40px rgba(0, 0, 0, 0.6),
+        inset 0 0 12px 4px rgba(0, 0, 0, 0.85);
+}
+
+.crt-overlay.effect-trinitron::before {
+    border-radius: 14px / 10px;
+    box-shadow:
+        0 0 0 60px #000,
+        inset 0 0 90px 20px rgba(0, 0, 0, 0.35),
+        inset 0 0 8px 3px rgba(0, 0, 0, 0.85);
+}
+
+.crt-overlay.effect-tv::before {
+    border-radius: 90px / 70px;
+}
+
+.crt-overlay.active::after {
+    background:
+        radial-gradient(ellipse 60% 40% at 22% 12%, rgba(255, 255, 255, 0.07) 0%, transparent 70%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.03) 0%, transparent 35%);
+}
+
+@keyframes crt-hum-bar {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(50%);
+    }
+}
+
+.crt-overlay.effect-tv::after {
+    inset: auto;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(to bottom,
+            transparent 0%,
+            rgba(0, 0, 0, 0.12) 8%,
+            transparent 16%,
+            transparent 100%);
+    background-size: 100% 50%;
+    animation: crt-hum-bar 8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crt-overlay.effect-tv::after {
+        animation: none;
+    }
+}
+
+@keyframes crt-power-on {
+    0% {
+        transform: scale(0, 0.003);
+        opacity: 0.9;
+    }
+
+    35% {
+        transform: scale(1, 0.003);
+        opacity: 0.9;
+    }
+
+    60% {
+        transform: scale(1, 1);
+        opacity: 0.18;
+    }
+
+    100% {
+        transform: scale(1, 1);
+        opacity: 0;
+    }
+}
+
+#boot-screen.crt-power-on::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #b8c4d0;
+    pointer-events: none;
+    transform-origin: center;
+    animation: crt-power-on 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #boot-screen.crt-power-on::after {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+@keyframes crt-signal-loss {
+    0% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+
+    20% {
+        opacity: 0.6;
+        transform: translateX(-6px);
+    }
+
+    40% {
+        opacity: 0.3;
+        transform: translateX(4px);
+    }
+
+    60% {
+        opacity: 0.85;
+        transform: translateX(-2px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.crt-signal-loss {
+    position: fixed;
+    inset: 0;
+    z-index: 100000002;
+    pointer-events: all;
+    background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
+        #000;
+    animation: crt-signal-loss 0.45s steps(6) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .crt-signal-loss {
+        animation: none;
+        opacity: 1;
+    }
 }

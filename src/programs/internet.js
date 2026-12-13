@@ -1,6 +1,6 @@
 import { createWindow } from '../modules/windowFactory.js';
 import { playSound } from '../modules/audioManager.js';
-import { marked } from 'https://cdn.jsdelivr.net/npm/marked/lib/marked.esm.js';
+import { marked } from 'https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.esm.js';
 
 import { homePage } from './internet_pages/home.js';
 import { zezinosPage } from './internet_pages/zezinos.js';

@@ -4,7 +4,7 @@ import { initSelectionBox, setupDesktopIcons } from './modules/desktop.js';
 import { openWindow, closeWindow, initWindowListener, minimizeWindow, preRenderWindow } from './modules/windowManager.js';
 import { initDraggableWindows } from './modules/drag.js';
 import { initStartMenu } from './modules/startMenu.js';
-import { runBootSequence } from './modules/boot.js';
+import { runBootSequence, restartSystem } from './modules/boot.js';
 import { initLogin } from './modules/login.js';
 import { initClippy } from './modules/clippy.js';
 import { showFirefoxWarning } from './modules/firefoxWarning.js';
@@ -17,6 +17,7 @@ import { setMedia } from './programs/mediaplayer.js';
 window.openWindow = openWindow;
 window.closeWindow = closeWindow;
 window.minimizeWindow = minimizeWindow;
+window.restartSystem = restartSystem;
 
 async function initSystem() {
 
