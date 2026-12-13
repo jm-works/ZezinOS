@@ -1,5 +1,5 @@
 export const catalogoPage = {
-    date: 'May 25, 2026',
+    date: 'December 13, 2026',
     theme: 'theme-directory',
     content: `
 <div class="directory-header">
@@ -20,6 +20,18 @@ export const catalogoPage = {
             </div>
         </div>
         <a href="deneasy" class="hypno-link">ACCESS</a>
+    </div>
+    <div class="hypno-item">
+        <img src="https://raw.githubusercontent.com/FSPH-SQD19/GestaoDeFrota-FSPH/master/FrontEnd/public/pwa-192.png" class="hypno-icon" alt="ROTA logo">
+        <div class="hypno-info">
+            <h3>ROTA</h3>
+            <p>Fleet management and SVO operations for FSPH, developed by Squad 19 during the Takeoff residency program.</p>
+            <div class="tech-tags">
+                <span class="tech-tag tag-backend">Back-end</span>
+                <span class="tech-tag tag-web">WEB / API</span>
+            </div>
+        </div>
+        <a href="rota" class="hypno-link">ACCESS</a>
     </div>
 </div>
     
@@ -79,6 +91,22 @@ export const catalogoPage = {
             </div>
         </div>
         <a href="registroJogos" class="hypno-link">ACCESS</a>
+    </div>
+</div>
+
+<div class="hypno-cat-label">RESEARCH LAB</div>
+<div class="hypno-list">
+    <div class="hypno-item">
+        <img src="https://avatars.githubusercontent.com/u/361599556?s=400&u=e40050abd19dafc5b965d8665e6752d1abff5f81&v=4" class="hypno-icon" alt="Rebecca SkyLab emblem">
+        <div class="hypno-info">
+            <h3>Rebecca SkyLab</h3>
+            <p>My semi-open research lab on flying objects (identified or not). Study notes and small research projects, supervised by Rebecca.</p>
+        <div class="tech-tags">
+            <span class="tech-tag tag-web" style="background-color: #1E90FF;">Research</span>
+            <span class="tech-tag tag-backend">Aerospace</span>
+        </div>
+        </div>
+        <a href="https://github.com/Rebecca-SkyLab" class="hypno-link" target="_blank" rel="noopener noreferrer">ACCESS</a>
     </div>
 </div>
 

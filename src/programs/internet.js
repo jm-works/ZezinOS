@@ -9,6 +9,7 @@ import { deneasyPage } from './internet_pages/deneasy.js';
 import { pokedexPage } from './internet_pages/pokedex.js';
 import { registroJogosPage } from './internet_pages/registroJogos.js'
 import { freehandsPage } from './internet_pages/freehands.js';
+import { rotaPage } from './internet_pages/rota.js';
 
 const routes = {
     'home': homePage,
@@ -18,6 +19,7 @@ const routes = {
     'pokedex': pokedexPage,
     'registroJogos': registroJogosPage,
     'freehands': freehandsPage,
+    'rota': rotaPage,
 };
 
 let history = [];
